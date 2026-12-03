@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.svg" alt="Nabra AI | نَبْرة" width="100%"/>
+</p>
+
 # Nabra AI — نَبْرة
 
 > **Type it. Speak it. Communicate.**  
