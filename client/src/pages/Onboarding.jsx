@@ -242,12 +242,12 @@ export default function Onboarding({ onReady }) {
     // Skip server check in mock mode
     const isMockMode = import.meta.env.VITE_MOCK_MODE === "true";
     if (isMockMode) {
-      setServerStatus({ 
-        status: "mock", 
+      setServerStatus({
+        status: "mock",
         message: "Mock mode enabled",
         isMock: true,
         hasServerKey: true,
-        space: "mock"
+        space: "mock",
       });
       return;
     }
@@ -291,7 +291,11 @@ export default function Onboarding({ onReady }) {
     };
   }, []);
   const hasKey = React.useMemo(() => {
-    return serverStatus.isMock || serverStatus.status === "mock" || Boolean(serverStatus.space);
+    return (
+      serverStatus.isMock ||
+      serverStatus.status === "mock" ||
+      Boolean(serverStatus.space)
+    );
   }, [serverStatus]);
 
   const nameError = React.useMemo(() => {

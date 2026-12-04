@@ -7,17 +7,17 @@ import { vi } from "vitest";
 export function mockLocalStorage() {
   const store = {};
   vi.spyOn(Storage.prototype, "getItem").mockImplementation(
-    (key) => store[key] ?? null
+    (key) => store[key] ?? null,
   );
-  vi.spyOn(Storage.prototype, "setItem").mockImplementation(
-    (key, value) => { store[key] = String(value); }
-  );
-  vi.spyOn(Storage.prototype, "removeItem").mockImplementation(
-    (key) => { delete store[key]; }
-  );
-  vi.spyOn(Storage.prototype, "clear").mockImplementation(
-    () => { Object.keys(store).forEach((k) => delete store[k]); }
-  );
+  vi.spyOn(Storage.prototype, "setItem").mockImplementation((key, value) => {
+    store[key] = String(value);
+  });
+  vi.spyOn(Storage.prototype, "removeItem").mockImplementation((key) => {
+    delete store[key];
+  });
+  vi.spyOn(Storage.prototype, "clear").mockImplementation(() => {
+    Object.keys(store).forEach((k) => delete store[k]);
+  });
 }
 
 /**

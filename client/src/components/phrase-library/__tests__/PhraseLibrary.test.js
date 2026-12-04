@@ -1,6 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-import { mockLocalStorage, mockLocalStorageFailure } from "../../../test-utils/localStorage.js";
+import {
+  mockLocalStorage,
+  mockLocalStorageFailure,
+} from "../../../test-utils/localStorage.js";
 import { usePhraseLibrary } from "../../../hooks/usePhraseLibrary.js";
 
 beforeEach(() => {
@@ -65,7 +68,9 @@ describe("Smart Phrase Library — usePhraseLibrary hook", () => {
       const { result } = renderHook(() => usePhraseLibrary());
       act(() => result.current.createPhrase("Original", "Daily"));
       const id = result.current.phrases[0].id;
-      act(() => result.current.updatePhrase(id, { text: "Updated", category: "Work" }));
+      act(() =>
+        result.current.updatePhrase(id, { text: "Updated", category: "Work" }),
+      );
       const updated = result.current.phrases.find((p) => p.id === id);
       expect(updated.text).toBe("Updated");
       expect(updated.category).toBe("Work");

@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { Zap, Info } from "lucide-react";
-import { CONTEXT_NAMES, contextSuggestions } from "../../data/contextSuggestions.js";
+import {
+  CONTEXT_NAMES,
+  contextSuggestions,
+} from "../../data/contextSuggestions.js";
 
 /**
  * ContextSuggestionsPanel — rule-based phrase suggestions by communication context.
@@ -13,7 +16,9 @@ export default function ContextSuggestionsPanel({ insertToTTSInput }) {
   const [selectedContext, setSelectedContext] = useState(null);
   const selectId = React.useId();
 
-  const suggestions = selectedContext ? (contextSuggestions[selectedContext] ?? []) : [];
+  const suggestions = selectedContext
+    ? (contextSuggestions[selectedContext] ?? [])
+    : [];
 
   return (
     <section
@@ -23,7 +28,11 @@ export default function ContextSuggestionsPanel({ insertToTTSInput }) {
       {/* Header */}
       <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-neutral-200 dark:border-neutral-800">
         <div className="flex items-center gap-2">
-          <Zap size={16} className="text-accent-dark dark:text-amber-400" aria-hidden="true" />
+          <Zap
+            size={16}
+            className="text-accent-dark dark:text-amber-400"
+            aria-hidden="true"
+          />
           <h2 className="text-sm font-bold text-neutral-900 dark:text-white">
             Context Suggestions
           </h2>
@@ -41,7 +50,10 @@ export default function ContextSuggestionsPanel({ insertToTTSInput }) {
       <div className="p-4 space-y-3">
         {/* Context selector */}
         <div className="flex flex-col gap-1">
-          <label htmlFor={selectId} className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+          <label
+            htmlFor={selectId}
+            className="text-xs font-medium text-neutral-500 dark:text-neutral-400"
+          >
             Select a communication context
           </label>
           <select
@@ -87,7 +99,8 @@ export default function ContextSuggestionsPanel({ insertToTTSInput }) {
         {/* Emergency notice */}
         {selectedContext === "Emergency" && (
           <p className="text-xs text-red-600 dark:text-red-400 font-medium">
-            ⚠ For genuine emergencies, always contact emergency services directly if possible.
+            ⚠ For genuine emergencies, always contact emergency services
+            directly if possible.
           </p>
         )}
       </div>

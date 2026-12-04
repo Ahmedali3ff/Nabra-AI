@@ -65,18 +65,27 @@ function HeroSection({ onNavigate }) {
 
       <div className="relative mx-auto max-w-3xl">
         <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary-700 dark:border-primary-800 dark:bg-primary-950 dark:text-primary-300">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary-500 animate-pulse" aria-hidden="true" />
+          <span
+            className="h-1.5 w-1.5 rounded-full bg-primary-500 animate-pulse"
+            aria-hidden="true"
+          />
           Accessible Voice Communication
         </div>
 
         <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-6xl">
           Type it.{" "}
-          <span className="text-primary-600 dark:text-primary-400">Speak it.</span>
+          <span className="text-primary-600 dark:text-primary-400">
+            Speak it.
+          </span>
           <br />
           Communicate.
         </h1>
 
-        <p className="mx-auto mt-4 max-w-lg text-xl font-semibold text-primary-700 dark:text-primary-300" lang="ar" dir="rtl">
+        <p
+          className="mx-auto mt-4 max-w-lg text-xl font-semibold text-primary-700 dark:text-primary-300"
+          lang="ar"
+          dir="rtl"
+        >
           نَبْرة AI — صوتك، بلغتك
         </p>
 
@@ -133,7 +142,10 @@ const HOW_STEPS = [
 
 function HowItWorksSection() {
   return (
-    <section id="how-it-works" className="py-20 px-4 bg-white dark:bg-neutral-900">
+    <section
+      id="how-it-works"
+      className="py-20 px-4 bg-white dark:bg-neutral-900"
+    >
       <div className="mx-auto max-w-5xl">
         <AnimatedSection className="text-center mb-12">
           <h2 className="text-3xl font-bold text-neutral-900 dark:text-white sm:text-4xl">
@@ -198,20 +210,31 @@ function VoiceCloningSection({ onNavigate }) {
             </h2>
             <p className="mt-4 text-neutral-600 dark:text-neutral-400 leading-relaxed">
               Nabra AI clones your voice from a short recording and stores the
-              profile locally in your browser. No cloud upload — your voice
-              data never leaves your device.
+              profile locally in your browser. No cloud upload — your voice data
+              never leaves your device.
             </p>
             <ul className="mt-6 space-y-2.5">
               {features.map((f) => (
-                <li key={f} className="flex items-center gap-2.5 text-sm text-neutral-700 dark:text-neutral-300">
-                  <CheckCircle2 size={16} className="text-primary-600 flex-shrink-0" aria-hidden="true" />
+                <li
+                  key={f}
+                  className="flex items-center gap-2.5 text-sm text-neutral-700 dark:text-neutral-300"
+                >
+                  <CheckCircle2
+                    size={16}
+                    className="text-primary-600 flex-shrink-0"
+                    aria-hidden="true"
+                  />
                   {f}
                 </li>
               ))}
             </ul>
             <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-3 dark:border-amber-800 dark:bg-amber-950/40">
               <div className="flex items-start gap-2">
-                <Shield size={15} className="text-amber-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                <Shield
+                  size={15}
+                  className="text-amber-600 flex-shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
                 <p className="text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
                   <strong>Responsible use:</strong> Only clone voices you have
                   explicit permission to use. Voxena requires consent
@@ -229,15 +252,27 @@ function VoiceCloningSection({ onNavigate }) {
                     <Mic2 size={18} className="text-white" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-neutral-900 dark:text-white">Voice Profile</p>
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400">Stored locally · Ready</p>
+                    <p className="text-sm font-semibold text-neutral-900 dark:text-white">
+                      Voice Profile
+                    </p>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                      Stored locally · Ready
+                    </p>
                   </div>
-                  <span className="ml-auto h-2 w-2 rounded-full bg-green-500" aria-label="Active" />
+                  <span
+                    className="ml-auto h-2 w-2 rounded-full bg-green-500"
+                    aria-label="Active"
+                  />
                 </div>
                 <div className="grid grid-cols-2 gap-3 text-center">
                   {["Record", "Clone", "Save", "Use"].map((step) => (
-                    <div key={step} className="rounded-lg border border-neutral-200 bg-neutral-50 py-3 dark:border-neutral-800 dark:bg-neutral-950">
-                      <p className="text-sm font-semibold text-primary-700 dark:text-primary-400">{step}</p>
+                    <div
+                      key={step}
+                      className="rounded-lg border border-neutral-200 bg-neutral-50 py-3 dark:border-neutral-800 dark:bg-neutral-950"
+                    >
+                      <p className="text-sm font-semibold text-primary-700 dark:text-primary-400">
+                        {step}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -252,7 +287,16 @@ function VoiceCloningSection({ onNavigate }) {
 
 // ─── 5. Speech Generation ──────────────────────────────────────────────────────
 function SpeechGenSection() {
-  const langs = ["English", "Arabic", "French", "Spanish", "German", "Japanese", "Hindi", "Portuguese"];
+  const langs = [
+    "English",
+    "Arabic",
+    "French",
+    "Spanish",
+    "German",
+    "Japanese",
+    "Hindi",
+    "Portuguese",
+  ];
 
   return (
     <section className="py-20 px-4 bg-white dark:bg-neutral-900">
@@ -261,15 +305,24 @@ function SpeechGenSection() {
           <AnimatedSection>
             <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-8 dark:border-neutral-800 dark:bg-neutral-950">
               <div className="mb-4 flex items-center justify-between">
-                <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Type to speak</p>
-                <Volume2 size={16} className="text-primary-600" aria-hidden="true" />
+                <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+                  Type to speak
+                </p>
+                <Volume2
+                  size={16}
+                  className="text-primary-600"
+                  aria-hidden="true"
+                />
               </div>
               <div className="rounded-lg border border-neutral-200 bg-white p-4 text-sm text-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 min-h-[80px]">
                 "Good morning, I'd like to discuss the agenda for today."
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
                 {langs.map((l) => (
-                  <span key={l} className="rounded-full border border-primary-200 bg-primary-50 px-2.5 py-1 text-xs text-primary-700 dark:border-primary-800 dark:bg-primary-950/40 dark:text-primary-300">
+                  <span
+                    key={l}
+                    className="rounded-full border border-primary-200 bg-primary-50 px-2.5 py-1 text-xs text-primary-700 dark:border-primary-800 dark:bg-primary-950/40 dark:text-primary-300"
+                  >
                     {l}
                   </span>
                 ))}
@@ -297,8 +350,15 @@ function SpeechGenSection() {
                 "Offline mock mode for development and low-connectivity use",
                 "Audio playback with download support",
               ].map((f) => (
-                <li key={f} className="flex items-center gap-2.5 text-sm text-neutral-700 dark:text-neutral-300">
-                  <CheckCircle2 size={16} className="text-accent-dark flex-shrink-0" aria-hidden="true" />
+                <li
+                  key={f}
+                  className="flex items-center gap-2.5 text-sm text-neutral-700 dark:text-neutral-300"
+                >
+                  <CheckCircle2
+                    size={16}
+                    className="text-accent-dark flex-shrink-0"
+                    aria-hidden="true"
+                  />
                   {f}
                 </li>
               ))}
@@ -347,8 +407,8 @@ function OriginalFeaturesSection() {
             Built for real communication needs
           </h2>
           <p className="mt-3 text-neutral-500 dark:text-neutral-400 max-w-xl mx-auto">
-            These features were designed and developed by Ahmed Ali Elwekil
-            as part of Nabra AI.
+            These features were designed and developed by Ahmed Ali Elwekil as
+            part of Nabra AI.
           </p>
         </AnimatedSection>
 
@@ -356,7 +416,10 @@ function OriginalFeaturesSection() {
           {ORIGINAL_FEATURES.map((feature, i) => {
             const Icon = feature.icon;
             return (
-              <AnimatedSection key={feature.title} delay={`delay-[${i * 80}ms]`}>
+              <AnimatedSection
+                key={feature.title}
+                delay={`delay-[${i * 80}ms]`}
+              >
                 <div className="rounded-2xl border border-primary-200 bg-white p-6 h-full shadow-sm hover:shadow-md transition-shadow dark:border-primary-800 dark:bg-neutral-900">
                   <div className="mb-4 flex items-center justify-between">
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-600 text-white">
@@ -419,8 +482,15 @@ function AccessibilitySection() {
                 </p>
                 <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
                   {A11Y_POINTS.map((point) => (
-                    <li key={point} className="flex items-start gap-2 text-sm text-neutral-700 dark:text-neutral-300">
-                      <CheckCircle2 size={15} className="text-primary-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                    <li
+                      key={point}
+                      className="flex items-start gap-2 text-sm text-neutral-700 dark:text-neutral-300"
+                    >
+                      <CheckCircle2
+                        size={15}
+                        className="text-primary-600 flex-shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
                       {point}
                     </li>
                   ))}
@@ -496,8 +566,12 @@ function AboutSection() {
                   className="flex items-center justify-center w-12 h-12 rounded-xl bg-neutral-800 dark:bg-neutral-700 text-white hover:bg-neutral-900 dark:hover:bg-neutral-600 transition-all duration-200 hover:scale-110 shadow-md hover:shadow-xl"
                   aria-label="GitHub"
                 >
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="w-6 h-6"
+                  >
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
                   </svg>
                 </a>
                 <a
@@ -507,8 +581,12 @@ function AboutSection() {
                   className="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600 dark:bg-blue-500 text-white hover:bg-blue-700 dark:hover:bg-blue-400 transition-all duration-200 hover:scale-110 shadow-md hover:shadow-xl"
                   aria-label="LinkedIn"
                 >
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="w-6 h-6"
+                  >
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
                   </svg>
                 </a>
               </div>
@@ -553,9 +631,12 @@ function LandingFooter() {
     <footer className="bg-neutral-900 py-10 px-4 text-center dark:bg-neutral-950">
       <div className="mx-auto max-w-4xl space-y-4">
         <p className="text-sm font-semibold text-white">
-          Nabra AI &nbsp;<span lang="ar" dir="rtl">نَبْرة</span>
+          Nabra AI &nbsp;
+          <span lang="ar" dir="rtl">
+            نَبْرة
+          </span>
         </p>
-        
+
         {/* Social Links */}
         <div className="flex items-center justify-center gap-4">
           <a
@@ -566,7 +647,7 @@ function LandingFooter() {
             aria-label="GitHub"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
             </svg>
           </a>
           <a
@@ -577,12 +658,14 @@ function LandingFooter() {
             aria-label="LinkedIn"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
             </svg>
           </a>
         </div>
-        
-        <p className="text-xs text-neutral-600">© {year} Nabra AI — MIT License</p>
+
+        <p className="text-xs text-neutral-600">
+          © {year} Nabra AI — MIT License
+        </p>
       </div>
     </footer>
   );

@@ -5,7 +5,13 @@ import {
   StorageError,
 } from "../utils/phraseStorage.js";
 
-export const PHRASE_CATEGORIES = ["Greetings", "Daily", "Work", "Emergency", "Custom"];
+export const PHRASE_CATEGORIES = [
+  "Greetings",
+  "Daily",
+  "Work",
+  "Emergency",
+  "Custom",
+];
 
 /**
  * usePhraseLibrary — full state and CRUD for the Smart Phrase Library.
@@ -58,7 +64,7 @@ export function usePhraseLibrary() {
               ...updates,
               text: updates.text !== undefined ? updates.text.trim() : p.text,
             }
-          : p
+          : p,
       );
       persist(updated);
       return updated;
@@ -76,7 +82,7 @@ export function usePhraseLibrary() {
   const toggleFavorite = useCallback((id) => {
     setPhrases((prev) => {
       const updated = prev.map((p) =>
-        p.id === id ? { ...p, favorite: !p.favorite } : p
+        p.id === id ? { ...p, favorite: !p.favorite } : p,
       );
       persist(updated);
       return updated;
@@ -98,9 +104,7 @@ export function usePhraseLibrary() {
   const filteredPhrases = useMemo(() => {
     return phrases
       .filter((p) => activeCategory === "All" || p.category === activeCategory)
-      .filter((p) =>
-        p.text.toLowerCase().includes(searchQuery.toLowerCase())
-      );
+      .filter((p) => p.text.toLowerCase().includes(searchQuery.toLowerCase()));
   }, [phrases, activeCategory, searchQuery]);
 
   return {

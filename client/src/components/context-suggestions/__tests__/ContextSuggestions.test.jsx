@@ -2,7 +2,10 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import React from "react";
 import ContextSuggestionsPanel from "../ContextSuggestionsPanel.jsx";
-import { contextSuggestions, CONTEXT_NAMES } from "../../../data/contextSuggestions.js";
+import {
+  contextSuggestions,
+  CONTEXT_NAMES,
+} from "../../../data/contextSuggestions.js";
 
 describe("Context Suggestions — ContextSuggestionsPanel", () => {
   // ── Context selector ─────────────────────────────────────────────
@@ -16,9 +19,7 @@ describe("Context Suggestions — ContextSuggestionsPanel", () => {
 
     it("displays placeholder text when no context is selected", () => {
       render(<ContextSuggestionsPanel insertToTTSInput={() => {}} />);
-      expect(
-        screen.getByText(/select a context above/i)
-      ).toBeTruthy();
+      expect(screen.getByText(/select a context above/i)).toBeTruthy();
     });
   });
 

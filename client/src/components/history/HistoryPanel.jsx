@@ -1,5 +1,12 @@
 import React, { useState } from "react";
-import { History, Play, RotateCcw, Trash2, Clock, AlertCircle } from "lucide-react";
+import {
+  History,
+  Play,
+  RotateCcw,
+  Trash2,
+  Clock,
+  AlertCircle,
+} from "lucide-react";
 import { useConversationHistory } from "../../hooks/useConversationHistory.js";
 import Badge from "../ui/Badge.jsx";
 import Button from "../ui/Button.jsx";
@@ -55,8 +62,12 @@ function HistoryEntryCard({ entry, onReplay, onUseAgain }) {
           type="button"
           onClick={() => onReplay(entry.id)}
           disabled={!entry.audioUrl}
-          aria-label={entry.audioUrl ? "Replay audio" : "Audio no longer available"}
-          title={entry.audioUrl ? "Replay audio" : "Audio unavailable after reload"}
+          aria-label={
+            entry.audioUrl ? "Replay audio" : "Audio no longer available"
+          }
+          title={
+            entry.audioUrl ? "Replay audio" : "Audio unavailable after reload"
+          }
           className="flex items-center gap-1.5 rounded-lg border border-neutral-200 px-2.5 py-1.5 text-xs font-medium text-neutral-600 hover:bg-neutral-50 hover:text-primary-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed dark:border-neutral-700 dark:text-neutral-400 dark:hover:bg-neutral-800 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
         >
           {entry.audioUrl ? (
@@ -100,15 +111,20 @@ export default function HistoryPanel({ insertToTTSInput }) {
           <Badge variant="default">{entries.length}</Badge>
         </div>
 
-        {entries.length > 0 && (
-          confirmClear ? (
+        {entries.length > 0 &&
+          (confirmClear ? (
             <div className="flex items-center gap-2">
-              <span className="text-xs text-neutral-500 dark:text-neutral-400">Clear all?</span>
+              <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                Clear all?
+              </span>
               <Button
                 type="button"
                 variant="danger"
                 size="sm"
-                onClick={() => { clearAll(); setConfirmClear(false); }}
+                onClick={() => {
+                  clearAll();
+                  setConfirmClear(false);
+                }}
               >
                 Yes, clear
               </Button>
@@ -131,14 +147,17 @@ export default function HistoryPanel({ insertToTTSInput }) {
               <Trash2 size={13} aria-hidden="true" />
               Clear all
             </button>
-          )
-        )}
+          ))}
       </div>
 
       <div className="p-4">
         {entries.length === 0 ? (
           <div className="py-8 text-center">
-            <History size={32} className="mx-auto mb-3 text-neutral-300 dark:text-neutral-700" aria-hidden="true" />
+            <History
+              size={32}
+              className="mx-auto mb-3 text-neutral-300 dark:text-neutral-700"
+              aria-hidden="true"
+            />
             <p className="text-sm text-neutral-500 dark:text-neutral-400">
               No history yet. Generate speech to get started.
             </p>

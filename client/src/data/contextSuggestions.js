@@ -15,7 +15,7 @@ export const CONTEXT_NAMES = [
 ];
 
 export const contextSuggestions = {
-  "Meeting": [
+  Meeting: [
     "Can everyone hear me?",
     "I'd like to add something to that point.",
     "Could we revisit the agenda?",
@@ -35,7 +35,7 @@ export const contextSuggestions = {
     "See you later!",
     "I need a moment.",
   ],
-  "Classroom": [
+  Classroom: [
     "I have a question.",
     "Could you explain that again?",
     "I understand now, thank you.",
@@ -45,7 +45,7 @@ export const contextSuggestions = {
     "I didn't finish yet.",
     "Can we take a short break?",
   ],
-  "Emergency": [
+  Emergency: [
     "I need help immediately.",
     "Please call an ambulance.",
     "I am having a medical emergency.",
@@ -55,7 +55,7 @@ export const contextSuggestions = {
     "I need someone with me now.",
     "I am in danger.",
   ],
-  "Presentation": [
+  Presentation: [
     "Today I'll be talking about:",
     "Let me show you the next slide.",
     "This chart illustrates:",

@@ -6,7 +6,11 @@ import { Shield, X } from "lucide-react";
  * Gates voice cloning submission. Shown once per session (stored in a React ref,
  * not localStorage — resets on every page reload, by design).
  */
-export default function ResponsibleCloningNotice({ isOpen, onAcknowledge, onCancel }) {
+export default function ResponsibleCloningNotice({
+  isOpen,
+  onAcknowledge,
+  onCancel,
+}) {
   const dialogRef = useRef(null);
   const acknowledgeButtonRef = useRef(null);
 
@@ -25,7 +29,7 @@ export default function ResponsibleCloningNotice({ isOpen, onAcknowledge, onCanc
       if (e.key !== "Tab") return;
 
       const focusable = dialogRef.current?.querySelectorAll(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
       );
       if (!focusable || focusable.length === 0) return;
 
@@ -76,7 +80,11 @@ export default function ResponsibleCloningNotice({ isOpen, onAcknowledge, onCanc
         <div className="flex items-start justify-between gap-4 mb-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-amber-100 dark:bg-amber-900/40">
-              <Shield size={20} className="text-amber-600 dark:text-amber-400" aria-hidden="true" />
+              <Shield
+                size={20}
+                className="text-amber-600 dark:text-amber-400"
+                aria-hidden="true"
+              />
             </div>
             <h2
               id="cloning-notice-title"
@@ -96,7 +104,10 @@ export default function ResponsibleCloningNotice({ isOpen, onAcknowledge, onCanc
         </div>
 
         {/* Body */}
-        <div id="cloning-notice-desc" className="space-y-3 text-sm text-neutral-700 dark:text-neutral-300">
+        <div
+          id="cloning-notice-desc"
+          className="space-y-3 text-sm text-neutral-700 dark:text-neutral-300"
+        >
           <p>You are about to clone a voice.</p>
           <p>
             Voice cloning is a powerful technology. By proceeding, you confirm
@@ -109,7 +120,10 @@ export default function ResponsibleCloningNotice({ isOpen, onAcknowledge, onCanc
               "You accept full responsibility for your use of cloned audio.",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5">
-                <span className="mt-0.5 h-4 w-4 flex-shrink-0 rounded-full border-2 border-amber-500 flex items-center justify-center" aria-hidden="true">
+                <span
+                  className="mt-0.5 h-4 w-4 flex-shrink-0 rounded-full border-2 border-amber-500 flex items-center justify-center"
+                  aria-hidden="true"
+                >
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
                 </span>
                 {item}

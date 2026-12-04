@@ -118,7 +118,11 @@ export default function App() {
   const [activeTab, setActiveTab] = useState(getSavedTab);
   const { theme, toggleTheme } = useTheme();
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  });
   const [shortcutsOpen, setShortcutsOpen] = React.useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
@@ -239,14 +243,17 @@ export default function App() {
             }
           >
             <div className="h-10 w-10 flex-shrink-0 rounded-xl bg-primary-600 flex items-center justify-center sm:h-12 sm:w-12">
-              <span className="text-white font-bold text-lg sm:text-xl select-none">ن</span>
+              <span className="text-white font-bold text-lg sm:text-xl select-none">
+                ن
+              </span>
             </div>
             <div className="min-w-0">
               <p className="hidden text-xs font-semibold uppercase tracking-[0.18em] text-primary-600 dark:text-primary-400 sm:block">
                 Voice · Accessible · Expressive
               </p>
               <h1 className="text-xl font-bold tracking-normal text-ink dark:text-neutral-50 sm:text-2xl lg:text-3xl">
-                Nabra AI <span className="font-arabic text-primary-500">نَبْرة</span>
+                Nabra AI{" "}
+                <span className="font-arabic text-primary-500">نَبْرة</span>
               </h1>
             </div>
           </div>
@@ -359,8 +366,8 @@ export default function App() {
           </div>
         )}
         <motion.div
-      aria-hidden="true"
-      className="
+          aria-hidden="true"
+          className="
         fixed left-0 right-0 top-0 z-[9999]
         h-0.5 origin-left
         bg-[#008bfd]
@@ -368,8 +375,8 @@ export default function App() {
         dark:bg-[#4ADE80]
         dark:shadow-[0_0_10px_rgba(74,222,128,0.65)]
       "
-      style={{ scaleX }}
-    />
+          style={{ scaleX }}
+        />
       </header>
 
       {/* Main Content Area */}
