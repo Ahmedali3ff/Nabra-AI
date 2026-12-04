@@ -4,7 +4,10 @@ export default function Input({ label, id, className = "", ...props }) {
   return (
     <div className="flex flex-col gap-1">
       {label && (
-        <label htmlFor={id} className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+        <label
+          htmlFor={id}
+          className="text-sm font-medium text-neutral-700 dark:text-neutral-300"
+        >
           {label}
         </label>
       )}

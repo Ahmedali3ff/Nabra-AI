@@ -1,5 +1,9 @@
 import { useState, useCallback } from "react";
-import { loadEntries, saveEntries, HISTORY_STORAGE_KEY } from "../utils/historyStorage.js";
+import {
+  loadEntries,
+  saveEntries,
+  HISTORY_STORAGE_KEY,
+} from "../utils/historyStorage.js";
 
 const MAX_ENTRIES = 50;
 
@@ -20,7 +24,8 @@ export function useConversationHistory() {
    * @param {Blob|null} audioBlob - The audio blob, if available
    */
   const addEntry = useCallback((text, voiceName, audioBlob) => {
-    const audioUrl = audioBlob instanceof Blob ? URL.createObjectURL(audioBlob) : null;
+    const audioUrl =
+      audioBlob instanceof Blob ? URL.createObjectURL(audioBlob) : null;
     const entry = {
       id: crypto.randomUUID(),
       text,
@@ -49,7 +54,7 @@ export function useConversationHistory() {
       audio.play().catch(() => {
         // Blob URL expired (e.g. after page reload) — mark as unplayable
         const updated = prev.map((e) =>
-          e.id === id ? { ...e, audioUrl: null } : e
+          e.id === id ? { ...e, audioUrl: null } : e,
         );
         saveEntries(updated);
         return updated;

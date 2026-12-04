@@ -34,7 +34,7 @@ export function savePhrases(phrases) {
     localStorage.setItem(PHRASES_STORAGE_KEY, JSON.stringify(phrases));
   } catch (err) {
     throw new StorageError(
-      "Phrase could not be saved. Storage may be full or unavailable."
+      "Phrase could not be saved. Storage may be full or unavailable.",
     );
   }
 }

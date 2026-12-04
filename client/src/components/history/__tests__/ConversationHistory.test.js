@@ -9,8 +9,12 @@ global.URL.revokeObjectURL = vi.fn();
 
 // Mock Audio
 class MockAudio {
-  constructor(src) { this.src = src; }
-  play() { return Promise.resolve(); }
+  constructor(src) {
+    this.src = src;
+  }
+  play() {
+    return Promise.resolve();
+  }
 }
 global.Audio = MockAudio;
 
@@ -100,7 +104,9 @@ describe("Conversation History — useConversationHistory hook", () => {
         }
       });
       // "Phrase 0" was the oldest — it must be gone
-      expect(result.current.entries.find((e) => e.text === "Phrase 0")).toBeFalsy();
+      expect(
+        result.current.entries.find((e) => e.text === "Phrase 0"),
+      ).toBeFalsy();
       expect(result.current.entries).toHaveLength(50);
     });
   });
@@ -152,13 +158,15 @@ describe("Conversation History — useConversationHistory hook", () => {
   describe("persistence", () => {
     it("restores entries from localStorage on mount", () => {
       // Pre-populate localStorage with an entry
-      const existing = [{
-        id: "test-id",
-        text: "Persisted entry",
-        voiceName: "Voice",
-        timestamp: new Date().toISOString(),
-        audioUrl: null,
-      }];
+      const existing = [
+        {
+          id: "test-id",
+          text: "Persisted entry",
+          voiceName: "Voice",
+          timestamp: new Date().toISOString(),
+          audioUrl: null,
+        },
+      ];
       localStorage.setItem("voxena_history", JSON.stringify(existing));
 
       const { result } = renderHook(() => useConversationHistory());

@@ -120,14 +120,20 @@ export default function useVoiceClone() {
 
       // Validate client-side before any network request
       if (!audioBlob) {
-        throw new Error("No audio recording found. Please record your voice first.");
+        throw new Error(
+          "No audio recording found. Please record your voice first.",
+        );
       }
       if (!audioBlob.type.startsWith("audio/")) {
-        throw new Error(`Unsupported file type "${audioBlob.type}". Please upload an audio recording.`);
+        throw new Error(
+          `Unsupported file type "${audioBlob.type}". Please upload an audio recording.`,
+        );
       }
       if (audioBlob.size > MAX_UPLOAD_BYTES) {
         const sizeMB = (audioBlob.size / (1024 * 1024)).toFixed(1);
-        throw new Error(`Recording is ${sizeMB} MB — the maximum allowed size is 12 MB. Please record a shorter clip.`);
+        throw new Error(
+          `Recording is ${sizeMB} MB — the maximum allowed size is 12 MB. Please record a shorter clip.`,
+        );
       }
 
       const formData = new FormData();
@@ -141,14 +147,19 @@ export default function useVoiceClone() {
 
       const contentType = response.headers.get("content-type") || "";
       if (!contentType.includes("application/json")) {
-        throw new Error("Could not connect to the Nabra AI server. Please ensure your local backend is running on port 3001.");
+        throw new Error(
+          "Could not connect to the Nabra AI server. Please ensure your local backend is running on port 3001.",
+        );
       }
 
       const payload = await response.json();
 
       if (!response.ok) {
         if (response.status === 429) {
-          throw new Error(payload.error || "A voice clone request is already in progress. Please wait for it to complete.");
+          throw new Error(
+            payload.error ||
+              "A voice clone request is already in progress. Please wait for it to complete.",
+          );
         }
         throw new Error(payload.error || "Voice cloning failed.");
       }

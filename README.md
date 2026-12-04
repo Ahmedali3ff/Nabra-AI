@@ -16,7 +16,7 @@ Context Suggestions, and Conversation History — designed to make daily typed
 communication faster and more accessible, especially for users who rely on TTS
 for real-time interaction in meetings, classrooms, and daily life.
 
-The Arabic name **نَبْرة** (Nabra) means *tone*, *intonation*, or *voice inflection* —
+The Arabic name **نَبْرة** (Nabra) means _tone_, _intonation_, or _voice inflection_ —
 a fitting identity for an expressive voice communication tool.
 
 ---
@@ -77,14 +77,14 @@ nabra-ai/                         (repo root — originally voxena/)
 
 ## Tech Stack
 
-| Layer       | Technology                                               |
-|-------------|----------------------------------------------------------|
-| Frontend    | React 18, Vite, Tailwind CSS v3                          |
-| Voice / ML  | ONNX Runtime Web, MediaPipe, Chatterbox TTS via Gradio   |
-| Backend     | Node.js, Express, SQLite, JWT, Helmet                    |
-| Storage     | IndexedDB (voice/audio), localStorage (phrases/history)  |
-| Testing     | Vitest, @testing-library/react                           |
-| Deployment  | Vercel (frontend), Render / Railway (backend)            |
+| Layer      | Technology                                              |
+| ---------- | ------------------------------------------------------- |
+| Frontend   | React 18, Vite, Tailwind CSS v3                         |
+| Voice / ML | ONNX Runtime Web, MediaPipe, Chatterbox TTS via Gradio  |
+| Backend    | Node.js, Express, SQLite, JWT, Helmet                   |
+| Storage    | IndexedDB (voice/audio), localStorage (phrases/history) |
+| Testing    | Vitest, @testing-library/react                          |
+| Deployment | Vercel (frontend), Render / Railway (backend)           |
 
 ---
 
@@ -122,17 +122,17 @@ npm run dev
 
 See `.env.example` for the complete list with descriptions.
 
-| Variable            | Required in prod | Description                                     |
-|---------------------|------------------|-------------------------------------------------|
-| `PORT`              | No               | Backend port (default: 3001)                    |
-| `NODE_ENV`          | Yes              | `production` or `development`                   |
-| `CLIENT_URL`        | Yes              | Frontend origin for CORS                        |
-| `JWT_SECRET`        | Yes              | Secret for JWT signing (min 32 chars)           |
-| `STREAM_SECRET`     | Yes              | Prevents token invalidation on restart          |
-| `GRADIO_SPACE`      | No               | Chatterbox TTS Gradio space override            |
-| `MOCK_CHATTERBOX`   | No               | `true` to skip all TTS network calls            |
-| `VITE_API_BASE_URL` | No (dev)         | Backend public URL for production frontend      |
-| `VITE_MOCK_MODE`    | No               | `true` to enable client-side mock mode          |
+| Variable            | Required in prod | Description                                |
+| ------------------- | ---------------- | ------------------------------------------ |
+| `PORT`              | No               | Backend port (default: 3001)               |
+| `NODE_ENV`          | Yes              | `production` or `development`              |
+| `CLIENT_URL`        | Yes              | Frontend origin for CORS                   |
+| `JWT_SECRET`        | Yes              | Secret for JWT signing (min 32 chars)      |
+| `STREAM_SECRET`     | Yes              | Prevents token invalidation on restart     |
+| `GRADIO_SPACE`      | No               | Chatterbox TTS Gradio space override       |
+| `MOCK_CHATTERBOX`   | No               | `true` to skip all TTS network calls       |
+| `VITE_API_BASE_URL` | No (dev)         | Backend public URL for production frontend |
+| `VITE_MOCK_MODE`    | No               | `true` to enable client-side mock mode     |
 
 ---
 
@@ -148,6 +148,7 @@ npx vitest run --config vitest.config.js
 ```
 
 Test files for Nabra AI original features:
+
 - `client/src/components/phrase-library/__tests__/PhraseLibrary.test.js`
 - `client/src/components/context-suggestions/__tests__/ContextSuggestions.test.js`
 - `client/src/components/history/__tests__/ConversationHistory.test.js`
@@ -175,6 +176,7 @@ Set all variables from `.env.example` in the platform dashboard.
 ## Credits
 
 **Original foundation:**
+
 > **VoiceForge** by [itzzavdhesh](https://github.com/itzzavdhesh)  
 > Repository: https://github.com/itzzavdhesh/VoiceForge  
 > License: MIT
